@@ -15,6 +15,8 @@ If you were previously using audio through a digital source (like HDMI, DP, or a
 Getting analog audio working again requires the injection of kexts which rely on lowered SIP restrictions.
 It is possible to modify the root volume to reinject AppleHDA, but it has the same caveats that OCLP use on Hackintoshes has. You can also use [VoodooHDA](https://github.com/CloverHackyColor/VoodooHDA/releases), which may have reduced audio quality compared to AppleHDA.
 
+Alternatively, you can inject [SimpleHDA.kext](https://github.com/laobamac/SimpleHDA/releases) via OpenCore (after `Lilu.kext` and `AppleALC.kext` with `MinKernel` set to `25.0.0`, and `Kernel -> Quirks -> DisableLinkeditJettison` enabled). This restores the native `AppleHDA` stack without requiring root volume patches or lowered SIP restrictions. You can also add `shda-lang=<lang>` (e.g. `shda-lang=en`) to `boot-args` to localize audio device names.
+
 #### Installing VoodooHDA
 
 Set `csr-active-config` in your config.plist to `03000000`. Then, copy VoodooHDA.kext to `/Library/Extensions` and VoodooHDA.prefpane to `$HOME/Library/PreferencePanes` using `cp -R` in Terminal. Make sure that VoodooHDA is allowed to load in System Settings < Security.
