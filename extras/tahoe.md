@@ -30,9 +30,23 @@ Set `csr-active-config` in your config.plist to `03000000`. Then, copy VoodooHDA
 
 ### Broadcom WiFi
 
-As Broadcom support has been removed since macOS Sonoma, root patches were required to bring it back. However, [AppleBCMWLANCompanion](https://github.com/0xFireWolf/AppleBCMWLANCompanion) brings back support for macOS 15 and 26 without needing root patching. It is not fully stable nor feature-complete yet, so use it at your own discretion. A support thread is available [here](https://www.insanelymac.com/forum/topic/361710-broadcom-fullmac-wi-fi-support-on-macos-sonoma-sequoia-and-tahoe-without-root-patches/).
+Support for some legacy Broadcom Wi-Fi cards was removed from macOS beginning with Sonoma. Several community-developed approaches can restore Wi-Fi support on selected hardware, but compatibility depends on the card, macOS version, and configuration.
 
-Note that VT-d must be enabled to use this kext, so AMD machines cannot use this kext.
+#### AppleBCMWLANCompanion
+
+[AppleBCMWLANCompanion](https://github.com/0xFireWolf/AppleBCMWLANCompanion) can restore Wi-Fi support for selected Broadcom cards without root patching. The project describes the driver as beta software and does not recommend it for daily use.
+
+Its README lists macOS Tahoe 26.0, 26.0.1, and 26.1 as tested. Later Tahoe versions are not listed as tested; this does not necessarily mean they are incompatible. Consult the project for current compatibility information and supported device IDs.
+
+This approach requires appropriate firmware for the supported device. See the project's [Getting Started guide](https://github.com/0xFireWolf/AppleBCMWLANCompanion/blob/main/Documentation/GettingStarted.md) for firmware and configuration requirements, including VT-d and the available I/O mapper option.
+
+#### SimpleBCM
+
+[SimpleBCM](https://github.com/laobamac/SimpleBCM) is another community-developed option for supported Broadcom cards. Its documented installation process does not require the user to supply a separate firmware file.
+
+The two projects do not necessarily support the same devices. Check your card's PCI device ID against the project's documentation and follow its installation instructions. Back up your working EFI before making changes, and do not combine settings from different approaches without checking for conflicts.
+
+A user reported working Wi-Fi and Bluetooth with a Broadcom BCM4360 (`14e4:43a0`) and SimpleBCM 1.2.1 on macOS Tahoe 26.7.3. An attempted AirDrop transfer failed, while Handoff, sleep and wake, and long-term stability were not verified. This is a single-configuration result, not a guarantee of compatibility or Continuity support.
 
 ### Intel Bluetooth
 
