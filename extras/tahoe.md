@@ -36,7 +36,7 @@ Support for some legacy Broadcom Wi-Fi cards was removed from macOS beginning wi
 
 [AppleBCMWLANCompanion](https://github.com/0xFireWolf/AppleBCMWLANCompanion) can restore Wi-Fi support for selected Broadcom cards without root patching. The project describes the driver as beta software and does not recommend it for daily use.
 
-Its README lists macOS Tahoe 26.0, 26.0.1, and 26.1 as tested. Later Tahoe versions are not listed as tested; this does not necessarily mean they are incompatible. Consult the project for current compatibility information and supported device IDs.
+Its README lists macOS Tahoe 26.0, 26.0.1, and 26.1 as tested. Users have reported instability or loading and connection failures on some later Tahoe versions, although successful use on Tahoe 26.2 has also been reported. Compatibility may depend on the device, macOS build, and configuration. Consult the project's [issue tracker](https://github.com/0xFireWolf/AppleBCMWLANCompanion/issues) and documentation for current compatibility information and supported device IDs.
 
 This approach requires appropriate firmware for the supported device. See the project's [Getting Started guide](https://github.com/0xFireWolf/AppleBCMWLANCompanion/blob/main/Documentation/GettingStarted.md) for firmware and configuration requirements, including VT-d and the available I/O mapper option.
 
